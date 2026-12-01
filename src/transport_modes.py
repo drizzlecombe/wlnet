@@ -9,7 +9,7 @@
 # -----------------------------------------------------------------------------
 
 # The known HF transport modes
-_HF_modes = {'ARDOP', 'PACTOR', 'VARA'}
+_HF_modes = {'ARDOP', 'DATA2G', 'MERCURY', 'MODEM73', 'PACTOR', 'VARA'}
 
 # The known internet modes. Note that MESH could be considered an RF mode, but
 # it also can be an internet mode. Since it isn't being treated differently
@@ -76,9 +76,15 @@ def mode_best_guess(mode: str, frequency: float) -> str:
         return 'WEBMAIL'
     elif first_mode_chars == 'SMTP':
         return 'SMTP'
-    # We have not (yet) seen these modes:
+    # We have seen these HF modes too:
     elif first_mode_chars == 'ARDO':
         return 'ARDOP'
+    elif first_mode_chars == 'MERC':
+        return 'MERCURY'
+    elif first_mode_chars == 'DATA':
+        return 'DATA2G'
+    elif first_mode_chars == 'MODE':
+        return 'MODEM73'
     else:
         raise ValueError(f'Unknown transport mode: {mode}')
     return None
